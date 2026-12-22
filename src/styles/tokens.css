@@ -1,0 +1,65 @@
+:root {
+  color-scheme: dark;
+
+  /* Core 5-color user palette */
+  --palette-vermilion: #f4442e;
+  --palette-amber: #bc5f04;
+  --palette-bronze: #874000;
+  --palette-oxblood: #2b0504;
+  --palette-void: #010001;
+
+  /* Derived surface hierarchy (strictly anchored in #010001 -> #2B0504 -> #874000) */
+  --bg-canvas: var(--palette-void);
+  --bg-elevated: #140202;
+  --bg-oxblood: var(--palette-oxblood);
+  --bg-card: color-mix(in oklab, var(--palette-oxblood) 78%, var(--palette-void));
+  --bg-card-hover: color-mix(in oklab, var(--palette-oxblood) 92%, var(--palette-bronze));
+  --border-subtle: color-mix(in oklab, var(--palette-bronze) 42%, transparent);
+  --border-strong: color-mix(in oklab, var(--palette-amber) 68%, transparent);
+  --border-hot: var(--palette-vermilion);
+
+  /* High-contrast warm typography inks */
+  --ink-ivory: #f8efea;
+  --ink-sand: #d4c0b6;
+  --ink-ash: #ab958a;
+  --ink-amber: color-mix(in oklab, var(--palette-amber) 72%, var(--ink-ivory));
+  --ink-on-accent: #010001;
+
+  /* Color-space fallback toggle for gradients */
+  --in-oklab: ;
+
+  /* Typography */
+  --font-display: 'Syne', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Spacing */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 9999px;
+  --container-max: 78rem;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --bg-canvas: Canvas;
+    --bg-elevated: Canvas;
+    --bg-oxblood: Canvas;
+    --bg-card: Canvas;
+    --ink-ivory: CanvasText;
+    --ink-sand: CanvasText;
+    --ink-ash: GrayText;
+    --border-subtle: CanvasText;
+    --border-strong: Highlight;
+    --palette-vermilion: Highlight;
+  }
+}

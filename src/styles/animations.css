@@ -1,0 +1,300 @@
+/* ==========================================================================
+   Scroll Progress, Scroll-Driven Reveals, Keyframes, Top-Layer Dialogs & VT
+   ========================================================================== */
+
+@keyframes ember-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.24);
+  }
+}
+
+@keyframes signature-draw {
+  from {
+    stroke-dashoffset: 240;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes signal-dash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes hero-word-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.4rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes qat-wave-drift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-18px);
+  }
+}
+
+@keyframes grow-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes scroll-card-enter {
+  from {
+    transform: translate3d(0, 30px, 0) scale(0.965);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes timeline-spine-fill {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Scroll Progress Bar */
+.scroll-progress-bar {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  z-index: 60;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg var(--in-oklab),
+    var(--palette-bronze),
+    var(--palette-amber),
+    var(--palette-vermilion)
+  );
+  transform-origin: 0 50%;
+  transform: scaleX(var(--scroll-progress, 0));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress-bar {
+      animation: grow-progress auto linear;
+      animation-timeline: scroll();
+    }
+  }
+
+  .hero-stagger {
+    animation: hero-word-rise 0.72s var(--ease-spring) backwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .signature-stroke {
+    stroke-dasharray: 240;
+    stroke-dashoffset: 0;
+    animation: signature-draw 1.1s var(--ease-spring) 0.2s backwards;
+  }
+
+  .live-dot {
+    animation: ember-pulse 2.2s ease-in-out infinite;
+  }
+
+  .orbit-ring {
+    transform-origin: center;
+    animation: orbit-spin 36s linear infinite;
+  }
+
+  .orbit-ring-reverse {
+    transform-origin: center;
+    animation: orbit-spin-reverse 26s linear infinite;
+  }
+
+  .signal-flow {
+    stroke-dasharray: 6 6;
+    animation: signal-dash 1.8s linear infinite;
+  }
+
+  .qat-wave-animate {
+    animation: qat-wave-drift 5s ease-in-out infinite;
+  }
+
+  .marquee-track {
+    animation: marquee-scroll 34s linear infinite;
+  }
+
+  .marquee-track[data-paused='true'],
+  .marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Native CSS Scroll-Driven Entry Effects */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .scroll-reveal {
+      animation: scroll-card-enter auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 34%;
+    }
+
+    .timeline-spine-active {
+      transform-origin: top center;
+      animation: timeline-spine-fill auto linear both;
+      animation-timeline: view();
+      animation-range: entry 15% exit 40%;
+    }
+  }
+
+  /* Fallback IntersectionObserver reveal class for browsers without view() */
+  .scroll-reveal.io-pending {
+    transform: translate3d(0, 24px, 0) scale(0.975);
+    transition: transform 0.65s var(--ease-spring);
+    transition-delay: var(--stagger-delay, 0ms);
+  }
+
+  .scroll-reveal.io-pending.io-visible {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* View Transitions: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Top-Layer Native <dialog> Entry/Exit Animations
+   ========================================================================== */
+
+dialog.portfolio-dialog {
+  opacity: 0;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  color: var(--ink-ivory);
+  max-inline-size: min(92vw, 64rem);
+  inline-size: 100%;
+  max-block-size: min(90dvh, 56rem);
+  overflow: hidden;
+  box-shadow:
+    0 24px 80px rgba(1, 0, 1, 0.9),
+    0 0 0 1px color-mix(in oklab, var(--palette-vermilion) 22%, transparent);
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.3s;
+  transition-timing-function: var(--ease-spring);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.portfolio-dialog {
+    transform: translate3d(0, 18px, 0) scale(0.96);
+  }
+}
+
+dialog.portfolio-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.portfolio-dialog::backdrop {
+  background-color: rgba(1, 0, 1, 0);
+  backdrop-filter: blur(0px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.3s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+:is(dialog.portfolio-dialog[open]):where(:not([data-closing])) {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+}
+
+@starting-style {
+  :is(dialog.portfolio-dialog[open]):where(:not([data-closing])) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(dialog.portfolio-dialog[open]):where(:not([data-closing])) {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  @starting-style {
+    :is(dialog.portfolio-dialog[open]):where(:not([data-closing])) {
+      transform: translate3d(0, 18px, 0) scale(0.96);
+    }
+  }
+}
+
+:is(dialog.portfolio-dialog[open]):where(:not([data-closing]))::backdrop {
+  background-color: rgba(1, 0, 1, 0.78);
+  backdrop-filter: blur(10px);
+}
+
+@starting-style {
+  :is(dialog.portfolio-dialog[open]):where(:not([data-closing]))::backdrop {
+    background-color: rgba(1, 0, 1, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.portfolio-dialog,
+  dialog.portfolio-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}

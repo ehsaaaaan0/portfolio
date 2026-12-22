@@ -1,0 +1,20 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment & logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# Local reference & input assets (CV is served from public/Ehsan-Abid-CV.pdf)
+ui-sample/
+resume/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
