@@ -1,14 +1,16 @@
 # Ehsan Abid — Engineering Portfolio
 
+Live Site: **[https://ehsaaaaan0.github.io/portfolio/](https://ehsaaaaan0.github.io/portfolio/)**
+
 Single-page interactive portfolio built with **React**, **TypeScript**, and **Vite**, structured directly from my CV and connected to my GitHub and LinkedIn profiles.
 
-## Features
+## Highlights
 
-- **5-Color Design System**: Anchored in `#F4442E` (Vermilion), `#BC5F04` (Amber), `#874000` (Bronze), `#2B0504` (Oxblood), and `#010001` (Obsidian Void) with accessible WCAG AA contrast tokens (`--ink-ivory`, `--ink-sand`, `--ink-amber`).
+- **Palette & Contrast System**: Anchored in `#F4442E` (Vermilion), `#BC5F04` (Amber), `#874000` (Bronze), `#2B0504` (Oxblood), and `#010001` (Obsidian Void) with accessible WCAG AA contrast tokens (`--ink-ivory`, `--ink-sand`, `--ink-amber`).
 - **Interactive System Architecture Core**: Switchable topology view covering **Distributed Backend**, **Native Android & AR**, and **Static Analysis & AI**.
-- **Connected GitHub Sync**: Live hydration from `api.github.com` for public repositories, language breakdown, and upstream open-source pull requests/issues (`OpenUltron`, `solidtime`, `quarkus`), with verified snapshot fallback.
-- **Native Top-Layer Resume Viewer & Download**: Accessible `<dialog>` modal toggling between an interactive printable CV sheet and the embedded PDF (`public/Ehsan-Abid-CV.pdf`), plus one-click PDF download.
-- **Modern Web Animations**: CSS scroll-driven progress bar & card reveals (`animation-timeline`), `document.startViewTransition()` category filtering, native `scroll-target-group` scrollspy, and full `prefers-reduced-motion` support.
+- **Connected GitHub & LinkedIn Integration**: Live hydration from `api.github.com` for public repositories, language breakdown, and upstream open-source PRs/issues (`OpenUltron`, `solidtime`, `quarkus`), paired with direct LinkedIn connectivity.
+- **Native Top-Layer Resume Viewer & Download**: Accessible `<dialog>` modal toggling between a formatted printable CV sheet and the embedded PDF (`public/Ehsan-Abid-CV.pdf`), plus one-click PDF download.
+- **Modern Web Animations**: CSS scroll-driven progress bar & card reveals (`animation-timeline`), `document.startViewTransition()` category filtering, native `scroll-target-group` scrollspy, and full `prefers-reduced-motion` compliance.
 
 ## Local Development
 
@@ -17,9 +19,11 @@ npm install
 npm run dev
 ```
 
-## Production Build
+## Production Build & GitHub Pages
 
 ```bash
 npm run build
 npm run preview
 ```
+
+Pushes to `main` automatically build with `GITHUB_PAGES=true` and deploy to GitHub Pages via `.github/workflows/deploy.yml`.

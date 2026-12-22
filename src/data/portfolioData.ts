@@ -72,7 +72,7 @@ export const PROFILE = {
   githubUrl: 'https://github.com/ehsaaaaan0',
   linkedinHandle: 'in/ehsanabid0',
   linkedinUrl: 'https://www.linkedin.com/in/ehsanabid0',
-  resumePdfUrl: '/Ehsan-Abid-CV.pdf',
+  resumePdfUrl: `${import.meta.env.BASE_URL}Ehsan-Abid-CV.pdf`,
   resumeDownloadName: 'Ehsan_Abid_Resume.pdf',
   summary:
     'I engineer resilient Spring Boot microservices, native Kotlin & Jetpack Compose apps, and static analysis tooling for Infrastructure as Code and Android security.',
