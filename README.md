@@ -4,6 +4,10 @@ Live Site: **[https://ehsaaaaan0.github.io/portfolio/](https://ehsaaaaan0.github
 
 Single-page interactive portfolio built with **React**, **TypeScript**, and **Vite**, structured directly from my CV and connected to my GitHub and LinkedIn profiles.
 
+## Current Focus
+
+Based in Vienna, Austria, I build backend and mobile systems with **Java**, **Spring Boot**, **Kotlin**, **Android**, **Kafka**, and **PostgreSQL**. Explore my projects and experience on the [live portfolio](https://ehsaaaaan0.github.io/portfolio/).
+
 ## Highlights
 
 - **Palette & Contrast System**: Anchored in `#F4442E` (Vermilion), `#BC5F04` (Amber), `#874000` (Bronze), `#2B0504` (Oxblood), and `#010001` (Obsidian Void) with accessible WCAG AA contrast tokens (`--ink-ivory`, `--ink-sand`, `--ink-amber`).
